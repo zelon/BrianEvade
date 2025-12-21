@@ -2,8 +2,9 @@ using UnityEngine;
 
 using UnityEngine.UI;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
+    public bool isGameOver = false;
     public Text TimeText;
     public Text GameOvertext;
     public Text RestartText;
@@ -20,6 +21,16 @@ public class NewMonoBehaviourScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        TimeText.text = "Time: " + (Time.time - startTime).ToString("F2") + "s";
+        if (isGameOver == false)
+        {
+            TimeText.text = "Time: " + (Time.time - startTime).ToString("F2") + "s";
+        }
+    }
+
+    public void GameOver()
+    {
+        isGameOver = true;
+        GameOvertext.enabled = true;
+        RestartText.enabled = true;
     }
 }
