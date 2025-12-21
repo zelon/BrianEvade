@@ -30,7 +30,7 @@ public class MyCharacter : MonoBehaviour
             Vector3 currentScale = transform.localScale;
             Vector3 newScale = currentScale * 0.5f;
 
-            // Å©±â¸¦ »õ·Î¿î Å©±â(Àý¹Ý)·Î ¼³Á¤ÇÕ´Ï´Ù.
+            // í•œê¸€ ã„¹ã„¹ff
             transform.localScale = newScale;
         }
     }
