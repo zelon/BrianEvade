@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MyCharacter : MonoBehaviour
 {
@@ -39,6 +40,14 @@ public class MyCharacter : MonoBehaviour
             //.velocity = movement * MoveSpeed;
             rigidbody2d.MovePosition(rigidbody2d.position + movement * MoveSpeed * Time.fixedDeltaTime);
             //transform.Translate(movement * MoveSpeed * Time.deltaTime);
+        }
+        else
+        {
+            float horizontalInput = Input.GetAxisRaw("Vertical");
+            if (horizontalInput > 0)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
         }
     }
 
