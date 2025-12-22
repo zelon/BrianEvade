@@ -48,9 +48,14 @@ public class GameManager : MonoBehaviour
 
         if (Time.time - lastdifficultychangedtime > 1f)
         {
-            creationInterval = creationInterval - 0.02f;
-            height = height + 0.15f;
+            creationInterval = creationInterval - 0.01f;
+            height = height + 0.35f;
             lastdifficultychangedtime = Time.time;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            QuitGame();
         }
     }
 
@@ -59,5 +64,14 @@ public class GameManager : MonoBehaviour
         isGameOver = true;
         GameOvertext.enabled = true;
         RestartText.enabled = true;
+    }
+
+    void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
     }
 }
